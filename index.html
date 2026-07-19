@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قصر الحروف السحري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#FFF6E7;
+    --sand-2:#FFEBC9;
+    --night:#2B1B4D;
+    --night-2:#4A3372;
+    --teal:#0F8B8D;
+    --teal-dark:#0B6567;
+    --amber:#F5A623;
+    --coral:#F4674B;
+    --sky:#3AACD1;
+    --leaf:#3FA772;
+    --white:#FFFDF8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 10%, #FFE3AE55 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, #6FD6D855 0%, transparent 45%),
+      var(--sand);
+    font-family:'Tajawal', sans-serif;
+    color:var(--night);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{ font-family:'Baloo Bhaijaan 2', cursive; }
+
+  /* ===== Decorative floating stars ===== */
+  .stars-bg{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .star{
+    position:absolute; color:var(--amber); opacity:.55; font-size:18px;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{opacity:.2; transform:scale(.8);} 50%{opacity:.8; transform:scale(1.15);} }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+
+  /* ===== Header ===== */
+  header{
+    position:relative; z-index:1;
+    text-align:center;
+    padding:38px 16px 26px;
+  }
+  .lamp{
+    font-size:56px;
+    display:inline-block;
+    animation:floaty 4s ease-in-out infinite;
+    filter:drop-shadow(0 8px 10px #00000022);
+  }
+  .speech-bubble{
+    max-width:420px; margin:10px auto 0;
+    background:var(--white);
+    border:3px solid var(--night);
+    border-radius:22px;
+    padding:12px 20px;
+    font-weight:700;
+    font-size:17px;
+    position:relative;
+    box-shadow:4px 6px 0 #2B1B4D22;
+    transition:all .3s ease;
+  }
+  header h1{
+    font-size:clamp(30px,6vw,48px);
+    margin:18px 0 4px;
+    color:var(--night);
+    text-shadow:3px 3px 0 var(--amber);
+  }
+  header p.sub{ font-weight:700; color:var(--teal-dark); margin:0; font-size:16px; }
+
+  .stars-count{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--night);
+    color:var(--amber);
+    font-family:'Baloo Bhaijaan 2', cursive;
+    font-size:18px;
+    padding:7px 18px;
+    border-radius:30px;
+    margin-top:16px;
+  }
+
+  /* ===== Doors nav ===== */
+  nav.doors{
+    position:relative; z-index:1;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:16px;
+    max-width:980px; margin:10px auto 0; padding:0 16px;
+  }
+  .door-btn{
+    position:relative;
+    background:var(--white);
+    border:3px solid var(--night);
+    border-radius:20px 20px 60px 60px;
+    width:150px; padding:16px 10px 14px;
+    cursor:pointer;
+    text-align:center;
+    font-family:'Baloo Bhaijaan 2', cursive;
+    font-size:16px;
+    color:var(--night);
+    box-shadow:5px 6px 0 #2B1B4D1c;
+    transition:transform .18s ease, box-shadow .18s ease, background .2s ease;
+  }
+  .door-btn .icon{ font-size:34px; display:block; margin-bottom:6px; }
+  .door-btn:hover{ transform:translateY(-6px) rotate(-1deg); }
+  .door-btn.active{ background:var(--teal); color:var(--white); border-color:var(--teal-dark); }
+  .door-btn .badge{
+    position:absolute; top:-10px; left:-10px;
+    background:var(--amber); color:var(--night);
+    border-radius:50%; width:28px; height:28px;
+    display:none; align-items:center; justify-content:center;
+    font-size:15px; border:2px solid var(--night);
+  }
+  .door-btn.done .badge{ display:flex; }
+
+  /* ===== Main panel ===== */
+  main{
+    position:relative; z-index:1;
+    max-width:820px; margin:28px auto 60px; padding:0 16px;
+  }
+  .room{
+    display:none;
+    background:var(--white);
+    border:3px solid var(--night);
+    border-radius:26px;
+    padding:26px 24px 30px;
+    box-shadow:7px 8px 0 #2B1B4D18;
+    animation:pop .35s ease;
+  }
+  .room.active{ display:block; }
+  @keyframes pop{ from{ opacity:0; transform:scale(.96) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);} }
+
+  .room h2{ margin-top:0; font-size:26px; color:var(--teal-dark); display:flex; align-items:center; gap:10px;}
+  .room .lead{ font-weight:700; color:var(--night-2); margin-bottom:18px; line-height:1.9; }
+
+  .card{
+    background:var(--sand);
+    border:2px dashed var(--teal);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:18px;
+    line-height:2.1;
+    font-size:17px;
+  }
+
+  button.action{
+    font-family:'Tajawal',sans-serif;
+    font-weight:900;
+    border:none;
+    border-radius:14px;
+    padding:11px 22px;
+    cursor:pointer;
+    font-size:15px;
+    color:var(--white);
+    background:var(--coral);
+    box-shadow:0 4px 0 #b8452f;
+    transition:transform .12s ease;
+  }
+  button.action:active{ transform:translateY(3px); box-shadow:0 1px 0 #b8452f; }
+  button.action.alt{ background:var(--teal); box-shadow:0 4px 0 var(--teal-dark); }
+  button.action.ghost{ background:var(--white); color:var(--night); border:2px solid var(--night); box-shadow:0 4px 0 #2B1B4D33;}
+  button.action:disabled{ opacity:.5; cursor:not-allowed; }
+
+  .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+
+  textarea, input[type=text]{
+    width:100%; font-family:'Tajawal',sans-serif; font-size:16px;
+    border:2px solid var(--night); border-radius:14px; padding:12px 14px;
+    resize:vertical; background:var(--white);
+  }
+  textarea:focus, input[type=text]:focus{ outline:3px solid var(--sky); }
+
+  .chip{
+    display:inline-block; background:var(--sky); color:var(--white);
+    border-radius:20px; padding:5px 14px; margin:4px; font-weight:700;
+    cursor:pointer; border:none; font-family:'Tajawal',sans-serif; font-size:14px;
+  }
+  .chip:hover{ background:var(--teal-dark); }
+
+  .feedback{ margin-top:12px; font-weight:900; border-radius:12px; padding:10px 14px; display:none; }
+  .feedback.good{ display:block; background:#E4F6EC; color:var(--leaf); border:2px solid var(--leaf); }
+  .feedback.bad{ display:block; background:#FDEAE6; color:var(--coral); border:2px solid var(--coral); }
+
+  .mcq-opt{
+    display:block; width:100%; text-align:right; margin-bottom:8px;
+    background:var(--white); border:2px solid var(--night); border-radius:12px;
+    padding:10px 14px; cursor:pointer; font-family:'Tajawal',sans-serif; font-weight:700; font-size:15px;
+  }
+  .mcq-opt:hover{ background:var(--sand-2); }
+  .mcq-opt.correct{ background:#E4F6EC; border-color:var(--leaf); }
+  .mcq-opt.wrong{ background:#FDEAE6; border-color:var(--coral); }
+
+  .word-btn{
+    display:inline-block; background:var(--white); border:2px solid var(--night);
+    border-radius:10px; padding:8px 16px; margin:4px; cursor:pointer;
+    font-family:'Baloo Bhaijaan 2',cursive; font-size:18px;
+  }
+  .word-btn:hover{ background:var(--sand-2); }
+  .word-btn.mubtada{ background:var(--sky); color:var(--white); border-color:var(--teal-dark); }
+  .word-btn.khabar{ background:var(--amber); color:var(--night); border-color:var(--night); }
+  .word-btn.wrongpick{ background:var(--coral); color:var(--white); }
+
+  .grammar-ex{ font-size:22px; margin:10px 0; }
+  .tag-mub{ color:var(--sky); font-weight:900; border-bottom:3px solid var(--sky); }
+  .tag-kha{ color:#c47c00; font-weight:900; border-bottom:3px solid var(--amber); }
+
+  footer{
+    text-align:center; padding:20px; color:var(--night-2); font-weight:700; font-size:14px;
+    position:relative; z-index:1;
+  }
+
+  @media (max-width:480px){
+    .door-btn{ width:120px; padding:12px 6px; font-size:14px; }
+    .door-btn .icon{ font-size:26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .lamp, .star{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars-bg" id="starsBg"></div>
+
+<header>
+  <span class="lamp">🪔</span>
+  <div class="speech-bubble" id="lampSpeech">أهلاً يا بطل! أنا حارس القصر، اختر بابًا لنبدأ مغامرتنا 🌟</div>
+  <h1>قصر الحروف السحري</h1>
+  <p class="sub">مغامرة ممتعة في رحاب اللغة العربية ✨</p>
+  <div class="stars-count">⭐ <span id="starTotal">0</span> / 5 نجوم</div>
+</header>
+
+<nav class="doors" id="doorsNav">
+  <button class="door-btn" data-room="story"><span class="icon">📖</span>القصص<span class="badge">✓</span></button>
+  <button class="door-btn" data-room="expr"><span class="icon">✍️</span>التعبير<span class="badge">✓</span></button>
+  <button class="door-btn" data-room="dict"><span class="icon">✏️</span>الإملاء<span class="badge">✓</span></button>
+  <button class="door-btn" data-room="listen"><span class="icon">👂</span>الاستماع<span class="badge">✓</span></button>
+  <button class="door-btn" data-room="grammar"><span class="icon">🧩</span>المبتدأ والخبر<span class="badge">✓</span></button>
+</nav>
+
+<main>
+
+  <!-- ============ STORY ROOM ============ -->
+  <section class="room" id="room-story">
+    <h2>📖 غرفة القصص</h2>
+    <p class="lead">اقرأ القصة، أو اضغط "استمع" ليقرأها لك حارس القصر!</p>
+    <div class="card" id="storyText">
+      كان يا ما كان، في قديم الزمان، أرنبٌ صغير اسمه <strong>فَرفور</strong> يعيش في حديقة جميلة مليئة بالجزر الذهبي.
+      في يوم من الأيام، جاء فيلٌ كبير إلى الحديقة وبدأ يأكل كل الجزر، ولم يترك شيئًا للأرانب الأخرى.<br><br>
+      حزن فرفور كثيرًا، لكنه لم يفقد الأمل. فكّر قليلاً، ثم ذهب إلى الفيل بابتسامة وقال له:
+      "يا صديقي الفيل، هل تعلم أن خلف التل حقل جزر أكبر بكثير وأحلى طعمًا؟"<br><br>
+      فرح الفيل وذهب مسرعًا يبحث عن الحقل الجديد، وترك حديقة الأرانب في سلام.<br><br>
+      تعلّم فرفور يومها أن <strong>الذكاء أقوى من القوة</strong>، وأن الكلمة الطيبة تفتح أبوابًا كثيرة. 🐇🥕
+    </div>
+    <div class="row">
+      <button class="action alt" onclick="speak(document.getElementById('storyText').innerText)">🔊 استمع للقصة</button>
+    </div>
+
+    <h3 style="margin-top:22px;">🤔 سؤال صغير</h3>
+    <div id="storyQuiz"></div>
+  </section>
+
+  <!-- ============ EXPRESSION ROOM ============ -->
+  <section class="room" id="room-expr">
+    <h2>✍️ غرفة التعبير</h2>
+    <p class="lead">تخيّل أنك اكتشفت بابًا سحريًا يأخذك إلى عالم جديد تمامًا. صف هذا العالم بخيالك: كيف يبدو؟ من يعيش فيه؟ وماذا فعلت هناك؟</p>
+    <p style="font-weight:700; margin-bottom:6px;">💡 كلمات تساعدك (اضغط عليها لإضافتها):</p>
+    <div id="chips">
+      <button class="chip" type="button">باب سحري</button>
+      <button class="chip" type="button">لون غريب</button>
+      <button class="chip" type="button">صوت عجيب</button>
+      <button class="chip" type="button">مخلوق طريف</button>
+      <button class="chip" type="button">شعرت بـ</button>
+      <button class="chip" type="button">فجأة</button>
+    </div>
+    <textarea id="exprBox" rows="7" placeholder="ابدأ الكتابة هنا... ✨"></textarea>
+    <div class="row" style="margin-top:10px; justify-content:space-between;">
+      <span id="wordCount" style="font-weight:900; color:var(--teal-dark);">0 كلمة</span>
+      <button class="action" onclick="checkExpr()">✅ لقد انتهيت!</button>
+    </div>
+    <div class="feedback" id="exprFeedback"></div>
+  </section>
+
+  <!-- ============ DICTATION ROOM ============ -->
+  <section class="room" id="room-dict">
+    <h2>✏️ غرفة الإملاء</h2>
+    <p class="lead">اضغط "استمع" لسماع الجملة، ثم اكتبها بشكل صحيح في المربع.</p>
+    <div id="dictBox"></div>
+    <div class="row" style="margin-top:10px;">
+      <button class="action ghost" onclick="prevDict()">◀ السابقة</button>
+      <span id="dictProgress" style="font-weight:900;"></span>
+      <button class="action ghost" onclick="nextDict()">التالية ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ LISTENING ROOM ============ -->
+  <section class="room" id="room-listen">
+    <h2>👂 غرفة الاستماع</h2>
+    <p class="lead">اضغط "استمع" وأنصت جيدًا إلى القصة القصيرة، ثم أجب عن الأسئلة.</p>
+    <div class="row">
+      <button class="action alt" onclick="speak(listenText)">🔊 استمع للمقطع</button>
+      <button class="action ghost" id="revealListenBtn" onclick="revealListen()">👀 إظهار النص</button>
+    </div>
+    <div class="card" id="listenTextBox" style="display:none; margin-top:14px;"></div>
+    <div id="listenQuiz" style="margin-top:18px;"></div>
+  </section>
+
+  <!-- ============ GRAMMAR ROOM ============ -->
+  <section class="room" id="room-grammar">
+    <h2>🧩 غرفة المبتدأ والخبر</h2>
+    <p class="lead">الجملة الاسمية لها ركنان: <span class="tag-mub">المبتدأ</span> وهو الاسم الذي نبدأ به الجملة ونتحدث عنه، و<span class="tag-kha">الخبر</span> وهو الذي يخبرنا عنه ويكمل معناه.</p>
+    <div class="card">
+      <div class="grammar-ex">القمرُ <span class="tag-mub">(مبتدأ)</span> جميلٌ <span class="tag-kha">(خبر)</span></div>
+      <div class="grammar-ex">الطالبُ <span class="tag-mub">(مبتدأ)</span> مجتهدٌ <span class="tag-kha">(خبر)</span></div>
+      <div class="grammar-ex">الحديقةُ <span class="tag-mub">(مبتدأ)</span> واسعةٌ <span class="tag-kha">(خبر)</span></div>
+    </div>
+    <h3>🎯 وقت التحدي!</h3>
+    <p style="font-weight:700;">اضغط على الكلمة التي تظن أنها <span class="tag-mub">المبتدأ</span> أولًا، ثم على <span class="tag-kha">الخبر</span>.</p>
+    <div id="grammarQuiz"></div>
+    <div class="row" style="margin-top:10px;">
+      <button class="action ghost" onclick="nextGrammar()">جملة أخرى ▶</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  صُنع بحب من أجلكم 💛 — إعداد الأستاذ مصطفى نصار
+</footer>
+
+<script>
+/* ================= Stars background ================= */
+const starsBg = document.getElementById('starsBg');
+const starGlyphs = ['✦','✧','⭐','✨'];
+for(let i=0;i<26;i++){
+  const s = document.createElement('span');
+  s.className='star';
+  s.textContent = starGlyphs[Math.floor(Math.random()*starGlyphs.length)];
+  s.style.top = Math.random()*100+'%';
+  s.style.left = Math.random()*100+'%';
+  s.style.animationDelay = (Math.random()*3)+'s';
+  s.style.fontSize = (12+Math.random()*16)+'px';
+  starsBg.appendChild(s);
+}
+
+/* ================= Speech (TTS) ================= */
+function speak(text){
+  if(!('speechSynthesis' in window)){ alert('عذرًا، متصفحك لا يدعم القراءة الصوتية.'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = 0.88;
+  u.pitch = 1.05;
+  const voices = window.speechSynthesis.getVoices();
+  const arVoice = voices.find(v => v.lang && v.lang.startsWith('ar'));
+  if(arVoice) u.voice = arVoice;
+  window.speechSynthesis.speak(u);
+}
+
+/* ================= Stars / progress ================= */
+let stars = 0;
+const earned = {story:false, expr:false, dict:false, listen:false, grammar:false};
+function earnStar(room){
+  if(earned[room]) return;
+  earned[room] = true;
+  stars++;
+  document.getElementById('starTotal').textContent = stars;
+  document.querySelector(`.door-btn[data-room="${room}"]`).classList.add('done');
+}
+
+/* ================= Doors navigation ================= */
+const lampMessages = {
+  story: 'أحسنت اختيارك! لنستمع لقصة رائعة 📖',
+  expr: 'أطلق خيالك واكتب بحرية ✍️',
+  dict: 'أنصت جيدًا واكتب ما تسمعه بدقة ✏️',
+  listen: 'ركّز أذنيك جيدًا يا بطل 👂',
+  grammar: 'هيا نكتشف أسرار المبتدأ والخبر 🧩'
+};
+document.querySelectorAll('.door-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.door-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.room').forEach(r=>r.classList.remove('active'));
+    btn.classList.add('active');
+    const room = btn.dataset.room;
+    document.getElementById('room-'+room).classList.add('active');
+    document.getElementById('lampSpeech').textContent = lampMessages[room];
+  });
+});
+// open first room by default
+document.querySelector('.door-btn[data-room="story"]').click();
+
+/* ================= STORY quiz ================= */
+const storyQuizHost = document.getElementById('storyQuiz');
+const storyOptions = ['فرفور','سلطان','بندق','نور'];
+(function buildStoryQuiz(){
+  const wrap = document.createElement('div');
+  storyOptions.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className='mcq-opt';
+    b.textContent = 'ما اسم الأرنب في القصة؟  —  '+opt;
+    b.onclick = ()=>{
+      document.querySelectorAll('#storyQuiz .mcq-opt').forEach(x=>x.disabled=true);
+      if(opt==='فرفور'){ b.classList.add('correct'); earnStar('story'); }
+      else{ b.classList.add('wrong'); }
+    };
+    wrap.appendChild(b);
+  });
+  storyQuizHost.appendChild(wrap);
+})();
+
+/* ================= EXPRESSION ================= */
+const exprBox = document.getElementById('exprBox');
+const wordCount = document.getElementById('wordCount');
+document.querySelectorAll('#chips .chip').forEach(chip=>{
+  chip.onclick = ()=>{
+    exprBox.value += (exprBox.value.trim()?' ':'') + chip.textContent + ' ';
+    exprBox.focus();
+    updateWordCount();
+  };
+});
+function updateWordCount(){
+  const words = exprBox.value.trim().split(/\s+/).filter(Boolean);
+  wordCount.textContent = words.length + ' كلمة';
+  return words.length;
+}
+exprBox.addEventListener('input', updateWordCount);
+function checkExpr(){
+  const n = updateWordCount();
+  const fb = document.getElementById('exprFeedback');
+  fb.className='feedback';
+  if(n>=20){
+    fb.classList.add('good');
+    fb.textContent = 'رائع جدًا! 🎉 خيالك جميل، أحسنت الوصف يا كاتبنا الصغير!';
+    earnStar('expr');
+  } else {
+    fb.classList.add('bad');
+    fb.textContent = 'محاولة جميلة! حاول أن تضيف تفاصيل أكثر (20 كلمة على الأقل) لتكسب النجمة ⭐';
+  }
+}
+
+/* ================= DICTATION ================= */
+const dictSentences = [
+  'الشمسُ ساطعةٌ في السماء.',
+  'أحبُّ قراءة القصص الممتعة.',
+  'الحديقةُ مليئةٌ بالورود الملونة.'
+];
+let dictIndex = 0;
+function renderDict(){
+  const box = document.getElementById('dictBox');
+  box.innerHTML = `
+    <div class="row">
+      <button class="action alt" onclick="speak(dictSentences[dictIndex])">🔊 استمع للجملة</button>
+    </div>
+    <input type="text" id="dictInput" placeholder="اكتب الجملة هنا..." style="margin-top:12px;">
+    <div class="row" style="margin-top:10px;">
+      <button class="action" onclick="checkDict()">✅ تحقق</button>
+    </div>
+    <div class="feedback" id="dictFeedback"></div>
+  `;
+  document.getElementById('dictProgress').textContent = `جملة ${dictIndex+1} / ${dictSentences.length}`;
+}
+function normalizeAr(s){
+  return s.replace(/[\u064B-\u0652]/g,'').replace(/[إأآا]/g,'ا').replace(/ى/g,'ي').replace(/[.,؟!]/g,'').trim().replace(/\s+/g,' ');
+}
+function checkDict(){
+  const val = document.getElementById('dictInput').value;
+  const fb = document.getElementById('dictFeedback');
+  fb.className='feedback';
+  if(normalizeAr(val) === normalizeAr(dictSentences[dictIndex])){
+    fb.classList.add('good');
+    fb.textContent = 'ممتاز! كتابة صحيحة تمامًا 🎉';
+    earnStar('dict');
+  } else {
+    fb.classList.add('bad');
+    fb.textContent = 'قريب جدًا! راجع الجملة مرة أخرى: «'+dictSentences[dictIndex]+'»';
+  }
+}
+function nextDict(){ dictIndex = (dictIndex+1)%dictSentences.length; renderDict(); }
+function prevDict(){ dictIndex = (dictIndex-1+dictSentences.length)%dictSentences.length; renderDict(); }
+renderDict();
+
+/* ================= LISTENING ================= */
+const listenText = `في الصباح الباكر، استيقظ الديك عنتر وصاح بصوت عالٍ لإيقاظ سكان المزرعة. فتحت الدجاجات أعينها، وقفزت القطط من فوق السياج، وبدأ الفلاح يسقي الأشجار. كانت الشمس تشرق ببطء، وألوان السماء تتحول من البرتقالي إلى الأزرق الفاتح. أحبّ الجميع هذا الصباح الجديد، وبدأوا يومهم بنشاط وسعادة.`;
+document.getElementById('listenTextBox').textContent = listenText;
+function revealListen(){
+  const box = document.getElementById('listenTextBox');
+  box.style.display = box.style.display==='none' ? 'block' : 'none';
+}
+const listenQuestions = [
+  { q:'ما اسم الديك في القصة؟', opts:['سلطان','عنتر','فرفور','نور'], correct:'عنتر' },
+  { q:'ماذا كان يفعل الفلاح؟', opts:['ينام','يقرأ كتابًا','يسقي الأشجار','يلعب الكرة'], correct:'يسقي الأشجار' }
+];
+let listenCorrectCount = 0;
+(function buildListenQuiz(){
+  const host = document.getElementById('listenQuiz');
+  listenQuestions.forEach((item,qi)=>{
+    const qWrap = document.createElement('div');
+    qWrap.style.marginBottom = '16px';
+    const qTitle = document.createElement('p');
+    qTitle.style.fontWeight='900';
+    qTitle.textContent = (qi+1)+') '+item.q;
+    qWrap.appendChild(qTitle);
+    item.opts.forEach(opt=>{
+      const b = document.createElement('button');
+      b.className='mcq-opt';
+      b.textContent = opt;
+      b.onclick = ()=>{
+        qWrap.querySelectorAll('.mcq-opt').forEach(x=>x.disabled=true);
+        if(opt===item.correct){
+          b.classList.add('correct');
+          listenCorrectCount++;
+          if(listenCorrectCount===listenQuestions.length) earnStar('listen');
+        } else {
+          b.classList.add('wrong');
+        }
+      };
+      qWrap.appendChild(b);
+    });
+    host.appendChild(qWrap);
+  });
+})();
+
+/* ================= GRAMMAR quiz ================= */
+const grammarSentences = [
+  { words:['الطقسُ','معتدلٌ'], mub:'الطقسُ', kha:'معتدلٌ' },
+  { words:['المعلمةُ','لطيفةٌ'], mub:'المعلمةُ', kha:'لطيفةٌ' },
+  { words:['الكتابُ','مفيدٌ'], mub:'الكتابُ', kha:'مفيدٌ' },
+  { words:['النجومُ','بعيدةٌ'], mub:'النجومُ', kha:'بعيدةٌ' }
+];
+let gIndex = 0;
+let gStage = 'mub'; // 'mub' then 'kha'
+function renderGrammarQuiz(){
+  gStage='mub';
+  const host = document.getElementById('grammarQuiz');
+  const s = grammarSentences[gIndex];
+  host.innerHTML = `<p style="font-weight:900; margin-bottom:6px;">اضغط على <span class="tag-mub">المبتدأ</span> أولاً:</p><div id="wordButtons"></div><div class="feedback" id="gFeedback"></div>`;
+  const wb = document.getElementById('wordButtons');
+  s.words.forEach(w=>{
+    const b = document.createElement('button');
+    b.className='word-btn';
+    b.textContent = w;
+    b.onclick = ()=> handleGrammarClick(w,b);
+    wb.appendChild(b);
+  });
+}
+function handleGrammarClick(word, btn){
+  const s = grammarSentences[gIndex];
+  const fb = document.getElementById('gFeedback');
+  fb.className='feedback';
+  if(gStage==='mub'){
+    if(word===s.mub){
+      btn.classList.add('mubtada');
+      btn.disabled = true;
+      fb.classList.add('good');
+      fb.textContent = 'صحيح! هذا هو المبتدأ 👏 الآن اضغط على الخبر.';
+      gStage='kha';
+    } else {
+      btn.classList.add('wrongpick');
+      fb.classList.add('bad');
+      fb.textContent = 'ليست هذه، حاول مرة أخرى 🙂';
+    }
+  } else {
+    if(word===s.kha){
+      btn.classList.add('khabar');
+      btn.disabled = true;
+      fb.classList.add('good');
+      fb.textContent = 'ممتاز! أتممت الجملة بشكل صحيح 🎉';
+      earnStar('grammar');
+    } else {
+      btn.classList.add('wrongpick');
+      fb.classList.add('bad');
+      fb.textContent = 'ليست هذه، ابحث عن الخبر 🙂';
+    }
+  }
+}
+function nextGrammar(){ gIndex = (gIndex+1)%grammarSentences.length; renderGrammarQuiz(); }
+renderGrammarQuiz();
+
+/* ensure voices are loaded (some browsers load async) */
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged = ()=>{ window.speechSynthesis.getVoices(); };
+}
+</script>
+
+</body>
+</html>
